@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer utilities {
+    .image-loader-skeleton {
+        background: linear-gradient(
+            100deg,
+            rgba(9, 9, 11, 0.35) 0%,
+            rgba(70, 10, 25, 0.45) 40%,
+            rgba(9, 9, 11, 0.35) 80%
+        );
+        background-size: 200% 100%;
+        animation: image-loader-sweep 1.35s ease-in-out infinite;
+    }
+
+    .bg-wedding-paper {
+        background-color: #fff8f6;
+        background-image:
+            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(244, 93, 82, 0.12), transparent),
+            radial-gradient(ellipse 60% 40% at 100% 100%, rgba(180, 83, 9, 0.06), transparent);
+    }
+}
+
+.amb-animate .invitation-rings-icon .ring-b {
+    animation: wedding-ring-breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes image-loader-sweep {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-loader-skeleton {
+        animation: none;
+        background-position: 0 0;
+    }
+}
+
+@keyframes wedding-ring-breathe {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Zoom très léger sur la diapositive active (invitation publique) */
+@keyframes invite-slide-ken {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.invite-slide-ken {
+    animation: invite-slide-ken 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .invite-slide-ken {
+        animation: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amb-animate,
+    .amb-animate * {
+        animation: none !important;
+    }
+}

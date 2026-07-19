@@ -1,0 +1,53 @@
+# ——— Cache & compression côté Apache (Laravel sert l’app ; les fichiers
+#   existants ici /storage/ sont des assets statiques.) ———
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/css text/html text/plain text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp A31536000
+    ExpiresByType image/avif A31536000
+    ExpiresByType image/jpeg A31536000
+    ExpiresByType image/png A31536000
+    ExpiresByType image/gif A31536000
+    ExpiresByType image/svg+xml A31536000
+    ExpiresByType font/woff2 A31536000
+    ExpiresByType text/css A31536000
+    ExpiresByType application/javascript A31536000
+    ExpiresByType application/x-javascript A31536000
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:css|js|mjs|jpe?g|png|gif|webp|svg|ico|avif|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000, stale-while-revalidate=604800"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

@@ -1,0 +1,34 @@
+# Dependencies & caches
+**/vendor/
+**/node_modules/
+**/.composer/
+**/.npm-cache/
+
+# Environment / secrets
+**/.env
+**/.env.backup
+**/.env.production
+**/auth.json
+
+# Laravel
+**/public/build
+**/public/hot
+**/public/storage
+**/storage/*.key
+**/storage/pail
+**/.phpunit.cache
+**/.phpunit.result.cache
+
+# Logs & IDE
+**/npm-debug.log
+**/yarn-error.log
+**/.idea/
+**/.vscode/
+**/.fleet/
+**/.nova/
+**/.zed/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
